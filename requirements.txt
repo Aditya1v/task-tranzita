@@ -1,0 +1,15 @@
+groq
+
+langchain-groq
+langchain_huggingface
+
+langchain
+langchain-core
+langchain-community
+langchain-text-splitters
+
+python-dotenv
+fastapi
+uvicorn
+pydantic
+ipykernel

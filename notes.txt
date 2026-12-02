@@ -1,0 +1,11 @@
+1. Rag pipeline >> done
+2. Document embed >> done 
+3. document fetching >> done
+4. embed res >> done
+5. gaurding >> done
+6. end points >> not done
+  a. learn fastapi
+  b. learn pydantic
+  c. revise python func
+  d. postman integration
+  
