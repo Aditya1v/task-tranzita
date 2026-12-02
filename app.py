@@ -78,7 +78,7 @@ class ChatRequest(BaseModel):
   question: str
 
 
-@app.get("/hello")
+@app.get("/api/hello")
 def home():
   return {"message": "RAG API is running"}
 
@@ -170,10 +170,10 @@ def get_documents():
 
     documents[document_id]["chunks"] += 1
 
-    return {
-      "total_documents": len(documents),
-      "documents": list(documents.values())
-    }
+  return {
+    "total_documents": len(documents),
+    "documents": list(documents.values())
+  }
 
 
 @app.delete("/api/documents/{document_id}")
@@ -192,7 +192,7 @@ def delete_document(document_id: str):
       "message": f"No document found with ID: {document_id}"
     }
 
-  vector_store.delete(filter={"document_id": document_id})
+  vector_store.delete(where={"document_id": document_id})
 
   return {
     "message": f"Document with ID: {document_id} deleted successfully"
