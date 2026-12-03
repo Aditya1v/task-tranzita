@@ -3,9 +3,11 @@
 3. document fetching >> done
 4. embed res >> done
 5. gaurding >> done
-6. end points >> not done
+6. end points >> done
   a. learn fastapi
   b. learn pydantic
   c. revise python func
   d. postman integration
-  
+7. Structuring each Job which is perform in background processing, 
+8. Create a job id for each job and expose the work in logs.
+ 

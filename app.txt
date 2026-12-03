@@ -1,4 +1,4 @@
-from langchain_community.document_loaders import PyPDFLoader
+from langchain_community.document_loaders import PyPDFLoader, TextLoader , Docx2txtLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 import uuid
@@ -77,6 +77,30 @@ prompt = ChatPromptTemplate.from_messages([
 class ChatRequest(BaseModel):
   question: str
 
+# helper function (load documents for all types)
+def load_document(file_path: str):
+  file_extension = os.path.splitext(file_path)[1].lower()
+
+  if file_extension == ".pdf":
+    loader = PyPDFLoader(file_path)
+
+  elif file_extension == ".docx":
+    loader = Docx2txtLoader(file_path)
+
+  elif file_extension == ".txt":
+    loader = TextLoader(
+      file_path,
+      encoding="utf-8"
+    )
+
+  else:
+    raise ValueError("Unsupported file format")
+
+  documents = loader.load()
+
+  return documents
+
+# ---------------
 
 @app.get("/api/hello")
 def home():
@@ -110,14 +134,14 @@ async def upload_file(file: UploadFile = File(...)):
 
   document_id = str(uuid.uuid4())
 
-  file_path = f"temp_{document_id}.pdf"
+  file_extension = os.path.splitext(file.filename or "")[1].lower()
+  file_path = f"temp_{document_id}{file_extension}"
 
   try:
     with open(file_path, "wb") as f:
       f.write(await file.read())
     
-    loader = PyPDFLoader(file_path)
-    documents = loader.load()
+    documents = load_document(file_path)
     print("Pages loaded:", len(documents))
     print(documents[0])
 
@@ -138,7 +162,7 @@ async def upload_file(file: UploadFile = File(...)):
     os.remove(file_path) # tempory delete
   
     return {
-      "message": "PDF uploaded successfully",
+      "message": "Document uploaded successfully",
       "document_id": document_id,
       "filename": file.filename,
       "pages": len(documents),
@@ -197,4 +221,3 @@ def delete_document(document_id: str):
   return {
     "message": f"Document with ID: {document_id} deleted successfully"
   }
-

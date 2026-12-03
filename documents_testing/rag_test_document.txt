@@ -1,0 +1,41 @@
+# NebulaTech Solutions - Internal Knowledge Base (Test Data)
+Last Updated: November 15, 2026
+Document ID: NT-KB-2026-09
+
+## Section 1: Company Overview & History
+NebulaTech Solutions was founded in 2019 by Dr. Aris Thorne and Elena Vance in Austin, Texas. The company specializes in quantum-resistant cloud storage and enterprise AI integration. As of Q3 2026, NebulaTech employs 420 full-time staff across three global hubs: Austin (Headquarters), Zurich, and Singapore. 
+
+The company's flagship product, **VaultGuard Pro**, was launched in March 2023 and currently serves over 1,200 enterprise clients worldwide.
+
+## Section 2: Employee Remote Work & Leave Policy
+1. **Hybrid Work Model:** Employees are required to work from their assigned regional hub at least two days per week (Tuesdays and Thursdays are designated core collaboration days).
+2. **Annual Paid Time Off (PTO):** Full-time employees receive 25 days of paid vacation per calendar year, accrued monthly. Unused PTO up to 5 days can be carried over into the first quarter of the following year.
+3. **Home Office Stipend:** Newly hired employees are eligible for a one-time $1,200 stipend to purchase ergonomic furniture, monitors, or high-speed internet upgrades. Receipts must be submitted via the AeroExpense portal within 60 days of the hire date.
+4. **Sabbatical:** After completing 5 consecutive years of service, employees qualify for a 4-week paid sabbatical.
+
+## Section 3: Product Specifications - VaultGuard Pro (v4.2)
+VaultGuard Pro is an encrypted object-storage solution designed for healthcare and financial institutions.
+- **Encryption Standard:** Uses CRYSTALS-Kyber (ML-KEM-1024) for key encapsulation and AES-256-GCM for data at rest.
+- **Storage Tiers:**
+  - *Standard Tier:* $0.025 per GB/month. Includes 99.95% uptime SLA.
+  - *Enterprise Tier:* $0.045 per GB/month. Includes 99.999% uptime SLA, dedicated account manager, and zero-latency cross-region replication.
+- **API Rate Limits:** Standard Tier is capped at 5,000 requests per minute. Enterprise Tier allows up to 50,000 requests per minute.
+- **Compliance Certifications:** HIPAA, GDPR, SOC 2 Type II, and ISO/IEC 27001:2022.
+
+## Section 4: Troubleshooting & Support FAQs
+**Q: What happens if an API key is compromised?**
+A: Administrators must immediately revoke the compromised key in the NebulaConsole under `Security > API Credentials`. Generating a new key takes less than 10 seconds, and old tokens are invalidated globally within 30 seconds.
+
+**Q: Does VaultGuard Pro support legacy FTP connections?**
+A: No. For security reasons, standard FTP is disabled. Customers must use SFTP over SSH or our proprietary gRPC-based CLI tool (`nebula-cli`).
+
+**Q: Who is the current Chief Information Security Officer (CISO)?**
+A: Marcus Chen was appointed CISO in January 2025, succeeding Sarah Jenkins.
+
+## Section 5: Sample Q&A Prompts for RAG Evaluation
+You can use these questions to verify if your RAG system retrieves the exact right context without hallucinating:
+1. "How many days of PTO can an employee carry over to the next year?" (Expected: Up to 5 days into Q1).
+2. "What encryption standard does VaultGuard Pro use for data at rest?" (Expected: AES-256-GCM).
+3. "Can I use legacy FTP with VaultGuard Pro?" (Expected: No, must use SFTP or nebula-cli).
+4. "When was Marcus Chen appointed CISO?" (Expected: January 2025).
+5. "What is the price per GB for the Enterprise Tier?" (Expected: $0.045 per GB/month).
