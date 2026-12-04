@@ -1,6 +1,9 @@
 import uuid
+from threading import Lock
 
 jobs={}
+
+jobs_lock = Lock()
 
 # creating jobs for each document
 def create_job(filename):
@@ -10,22 +13,25 @@ def create_job(filename):
   jobs[job_id] = {
     "job_id" : job_id,
     "filename": filename,
-    "status": "PENDING",
+    "status": "QUEUED",
     "progress":0,
-    "message": "Job created successfully"
+    "message": "Waiting in queue"
   }
 
   return job_id
 
 # updating each job
 def update_job( job_id, status, progress, message):
-  if job_id in jobs:
-    jobs[job_id].update({
-      "status": status,
-      "progress": progress,
-      "message": message
-    })
+  with jobs_lock:
+    if job_id in jobs:
+      jobs[job_id].update({
+        "status": status,
+        "progress": progress,
+        "message": message
+      })
 
 # get each job 
 def get_job(job_id):
-  return jobs.get(job_id)
+  with jobs_lock:
+    job = jobs.get(job_id)
+    return job.copy() if job else None

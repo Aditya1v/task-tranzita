@@ -3,51 +3,74 @@ from fastapi import (
     APIRouter,
     File,
     HTTPException,
-    UploadFile,
-    BackgroundTasks
+    UploadFile
 )
 
-from Jobs.jobs import create_job, get_job
+from queue import Full
+
+from Jobs.jobs import create_job, get_job, update_job
+
+from Jobs.queue_manager import (
+    enqueue_job,
+    get_queue_status
+)
 
 from services.document_services import (
     save_uploaded_file,
-    process_document,
     list_documents,
     remove_document
 )
+
+import os
 
 
 router = APIRouter()
 
 
-# Upload document nd create job
+# Upload document and enqueue job
 @router.post("/upload")
-async def upload_file(
-    background_tasks: BackgroundTasks,
-    file: UploadFile = File(...)
-):
+async def upload_file(file: UploadFile = File(...)):
+
     try:
 
-        # Save uploaded document
+        # Save document
         uploaded = await save_uploaded_file(file)
 
-        # Create unique job
+        # Create Job ID
         job_id = create_job(uploaded["filename"])
 
-        # Schedule background processing
-        background_tasks.add_task(
-            process_document,
-            job_id,
-            uploaded["file_path"],
-            uploaded["filename"],
-            uploaded["document_id"]
-        )
+        try:
+            # Add job to FIFO queue
+            queue_position = enqueue_job(
+                job_id,
+                uploaded["file_path"],
+                uploaded["filename"],
+                uploaded["document_id"]
+            )
+
+        except Full:
+
+            update_job(
+                job_id,
+                "FAILED",
+                0,
+                "Queue is full. Try again later."
+            )
+
+            if os.path.exists(uploaded["file_path"]):
+                os.remove(uploaded["file_path"])
+
+            raise HTTPException(
+                status_code=503,
+                detail="Job queue is full"
+            )
 
         return {
-            "message": "Document uploaded successfully",
+            "message": "Document added to processing queue",
             "job_id": job_id,
             "document_id": uploaded["document_id"],
-            "status": "PENDING"
+            "status": "QUEUED",
+            "jobs_waiting": queue_position
         }
 
     except ValueError as exc:
@@ -65,6 +88,7 @@ def check_job_status(job_id: str):
     job = get_job(job_id)
 
     if job is None:
+
         raise HTTPException(
             status_code=404,
             detail="Job not found"
@@ -73,9 +97,17 @@ def check_job_status(job_id: str):
     return job
 
 
-# Get all documents
+# Check queue status
+@router.get("/queue")
+def check_queue():
+
+    return get_queue_status()
+
+
+# Get documents
 @router.get("/documents")
 def get_documents():
+
     return list_documents()
 
 
@@ -95,4 +127,3 @@ def delete_document(document_id: str):
     return {
         "message": result["message"]
     }
-
