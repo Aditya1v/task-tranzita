@@ -1,0 +1,52 @@
+[
+  {
+    "name": "Health Check",
+    "message": "RAG Pipeline API is running successfully."
+  },
+  {
+    "name": "Chat",
+    "question": "How many peoples name in this document ",
+    "answer": "The document mentions three people’s names:\n\n1. BABUBANARASI DAS  \n2. Dr. A.P.J. Abdul Kalam  \n3. Dr. Akhilesh Das  \n\nSo, there are **three** names in the document."
+  },
+  {
+    "name": "List Documents",
+    "total_documents": 1,
+    "documents": [
+      {
+        "document_id": "d13037d4-e391-436f-a1ce-a6641b196d2e",
+        "filename": "Synopsis_Updated_2026.pdf",
+        "job_id": "827705d8-a034-45ef-8b9c-6cce8f5c63ab",
+        "chunks": 44
+      }
+    ]
+  },
+
+  {
+    "name": "Upload Document",
+    "message": "Document added to processing queue",
+    "job_id": "827705d8-a034-45ef-8b9c-6cce8f5c63ab",
+    "document_id": "d13037d4-e391-436f-a1ce-a6641b196d2e",
+    "status": "QUEUED",
+    "jobs_waiting": 0
+  },
+
+  {
+    "name": "Check Job Status",
+    "job_id": "827705d8-a034-45ef-8b9c-6cce8f5c63ab",
+    "filename": "Synopsis_Updated_2026.pdf",
+    "status": "COMPLETED",
+    "progress": 100,
+    "message": "Document successfully processed"
+  },
+  {
+    "name": "Check Queue Status",
+    "pending_jobs": 0,
+    "max_capacity": 100,
+    "worker_running": true
+  },
+
+  {
+    "name": "Delete Document",
+    "message": "Document with ID: d13037d4-e391-436f-a1ce-a6641b196d2e deleted successfully"
+  }
+]

@@ -4,6 +4,7 @@ from routes.chat import router as chat_router
 from routes.documents import router as documents_router
 from Jobs.queue_manager import start_worker, stop_worker
 
+# lifespan ke liye hai 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Start background worker
